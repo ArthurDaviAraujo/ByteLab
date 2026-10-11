@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d20" />
+    <meta
+      name="description"
+      content="ByteLab: sites, sistemas web, lojas virtuais e automações sob medida."
+    />
+    <title>ByteLab — Ideias que viram experiências digitais</title>
+    <link rel="icon" type="image/png" href="assets/mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Fira+Code&family=Tajawal:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("bytelab-theme") || "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+  <body id="pageTop">
+    <a class="skip-link" href="#inicio" data-i18n="skip"
+      >Pular para o conteúdo</a
+    >
+    <div class="page-glow" aria-hidden="true"></div>
+    <header class="site-header" id="topo">
+      <div class="header-inner container">
+        <a class="brand" href="#inicio" aria-label="ByteLab — início"
+          ><img src="assets/logo.png" alt="ByteLab" width="900" height="219"
+        /></a>
+        <nav
+          class="main-nav"
+          aria-label="Navegação principal"
+          data-i18n-aria="navLabel"
+        >
+          <a href="#sobre" data-i18n="navAbout">Sobre</a>
+          <a href="#skills">Skills</a>
+          <a href="#servicos" data-i18n="navServices">Serviços</a
+          ><a href="#layouts" data-i18n="navLayouts">Explore layouts</a
+          ><a href="#processo" data-i18n="navProcess">Processo</a
+          ><a href="#contato" data-i18n="navContact">Contato</a>
+        </nav>
+        <div class="header-actions">
+          <div class="language-picker" id="languagePicker">
+            <button
+              class="language-trigger"
+              id="languageTrigger"
+              type="button"
+              aria-label="Idioma"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="languageMenu"
+              data-i18n-aria="languageLabel"
+            >
+              <span class="language-globe" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M3 12h18M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z"
+                  /></svg
+              ></span>
+              <span class="language-current"
+                ><small data-i18n="languageLabel">Idioma</small
+                ><strong id="languageCode">PT</strong></span
+              >
+              <svg
+                class="language-chevron"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </button>
+            <div
+              class="language-menu"
+              id="languageMenu"
+              role="menu"
+              aria-label="Idioma"
+              data-i18n-aria="languageLabel"
+              hidden
+            >
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked="true"
+                data-lang="pt"
+              >
+                <span><b>Português</b><small>Brasil</small></span
+                ><em>PT</em><i aria-hidden="true">✓</i>
+              </button>
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked="false"
+                data-lang="en"
+              >
+                <span><b>English</b><small>International</small></span
+                ><em>EN</em><i aria-hidden="true">✓</i>
+              </button>
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked="false"
+                data-lang="es"
+              >
+                <span><b>Español</b><small>Latinoamérica</small></span
+                ><em>ES</em><i aria-hidden="true">✓</i>
+              </button>
+            </div>
+          </div>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="Ativar tema claro"
+            title="Ativar tema claro"
+          >
+            <svg
+              class="sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              /></svg
+            ><svg
+              class="moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero container" aria-labelledby="heroTitle">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="signal"></span
+            ><span data-i18n="heroEyebrow"
+              >DESENVOLVIMENTO DIGITAL SOB MEDIDA</span
+            >
+          </p>
+          <h1 id="heroTitle">
+            <span class="hero-title-base" data-i18n="heroTitle"
+              >Ideias que viram</span
+            >
+            <span class="hero-rotator" aria-hidden="true">
+              <span class="rotator-phrase gradient-text" data-rotator="0"
+                >experiências digitais.</span
+              >
+              <span class="rotator-phrase gradient-text" data-rotator="1"
+                >produtos memoráveis.</span
+              >
+              <span class="rotator-phrase gradient-text" data-rotator="2"
+                >resultados reais.</span
+              >
+            </span>
+            <span class="sr-only" data-i18n="heroAccent"
+              >experiências digitais.</span
+            >
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            A ByteLab é uma equipe de desenvolvimento que cria sites, sistemas e
+            automações sob medida. Do primeiro papo ao lançamento, você fala
+            direto com quem escreve o código.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#layouts"
+              ><span data-i18n="heroExplore">Explore layouts</span
+              ><span aria-hidden="true">↗</span></a
+            ><a class="button button-ghost" href="#contato" data-i18n="heroTalk"
+              >Vamos conversar</a
+            >
+          </div>
+          <div class="hero-footnote">
+            <span class="line"></span
+            ><span data-i18n="heroFootnote"
+              >Design, código e colaboração no mesmo processo.</span
+            >
+          </div>
+        </div>
+        <div
+          class="hero-art reveal"
+          aria-label="Ilustração conceitual de uma interface digital"
+          data-i18n-aria="heroArtLabel"
+        >
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-window" id="heroWindow">
+            <div class="window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span
+              ><span>bytelab / workspace</span
+              ><span class="window-symbol">↗</span>
+            </div>
+            <div class="art-body">
+              <div class="art-topline">
+                <img
+                  class="art-mini-mark"
+                  src="assets/mark.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <span>01 / 04</span>
+              </div>
+              <p class="art-kicker" data-i18n="artKicker">
+                DO CONCEITO AO DIGITAL
+              </p>
+              <div class="art-heading">
+                <span data-i18n="artHeadingA">Seu próximo</span><br /><em
+                  data-i18n="artHeadingB"
+                  >grande passo.</em
+                >
+              </div>
+              <div class="art-bottom">
+                <span class="art-pill" data-i18n="artPill"
+                  >Projeto em movimento</span
+                ><span class="art-arrow">↗</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-card float-card-a">
+            <span class="float-icon">✦</span
+            ><span data-i18n="floatA">Ideias em ação</span>
+          </div>
+          <div class="float-card float-card-b">
+            <span class="float-pulse"></span
+            ><span data-i18n="floatB">Feito para evoluir</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>DESIGN</span><b>✦</b><span>DESENVOLVIMENTO</span><b>✦</b
+          ><span>EXPERIÊNCIA</span><b>✦</b><span>DESIGN</span><b>✦</b
+          ><span>DESENVOLVIMENTO</span><b>✦</b><span>EXPERIÊNCIA</span><b>✦</b>
+        </div>
+      </div>
+
+      <!-- Sobre a equipe -->
+      <section
+        class="section container about-section"
+        id="sobre"
+        aria-labelledby="aboutTitle"
+      >
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-index">
+              BYTE LAB / <span data-i18n="aboutIndex">QUEM SOMOS</span>
+            </p>
+            <h2 id="aboutTitle">
+              <span class="title-bracket" aria-hidden="true">&lt;</span
+              ><span data-i18n="aboutTitle">Sobre a ByteLab</span
+              ><span class="title-bracket" aria-hidden="true">/&gt;</span>
+            </h2>
+          </div>
+          <p data-i18n="aboutIntro">
+            Uma equipe que conecta criatividade, tecnologia e o seu próximo
+            passo.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <h3 data-i18n="aboutHeading">Pessoas por trás de cada linha.</h3>
+            <p data-i18n="aboutBody">
+              Somos uma equipe de desenvolvimento que transforma ideias em
+              sites, sistemas e automações sob medida. Você participa das
+              decisões e conversa com quem dá forma ao seu projeto.
+            </p>
+            <p data-i18n="aboutBodyExtra">
+              Do primeiro conceito ao lançamento, combinamos design, código e
+              colaboração para construir uma experiência que faça sentido para o
+              seu negócio.
+            </p>
+            <a class="about-process-link" href="#processo"
+              ><span data-i18n="aboutProcess"
+                >Conheça nosso jeito de trabalhar</span
+              ><span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="studio-terminal reveal" aria-hidden="true">
+            <div class="studio-terminal-bar">
+              <span class="studio-dots"><i></i><i></i><i></i></span
+              ><span>bytelab / studio.js</span><span>✦</span>
+            </div>
+            <div class="studio-code">
+              <div class="studio-code-line">
+                <span class="code-keyword">const</span>
+                <span class="code-name">byteLab</span> = {
+              </div>
+              <div class="studio-code-line code-indent">
+                <span class="code-property">team</span>:
+                <span class="code-string"
+                  >"<span data-i18n="codeTeam">uma equipe, muitas ideias</span
+                  >"</span
+                >,
+              </div>
+              <div class="studio-code-line code-indent">
+                <span class="code-property">stack</span>: [<span
+                  class="code-string"
+                  >"React"</span
+                >, <span class="code-string">"Node.js"</span>,
+                <span class="code-string">"TypeScript"</span>],
+              </div>
+              <div class="studio-code-line code-indent">
+                <span class="code-property">approach</span>:
+                <span class="code-string"
+                  >"<span data-i18n="codeApproach">sob medida</span>"</span
+                >,
+              </div>
+              <div class="studio-code-line code-indent">
+                <span class="code-property">together</span>:
+                <span class="code-keyword">true</span>
+              </div>
+              <div class="studio-code-line">};</div>
+              <div class="studio-code-line code-comment">
+                //
+                <span data-i18n="codeComment"
+                  >Sua ideia. Nosso próximo projeto.</span
+                >
+              </div>
+            </div>
+            <div class="studio-terminal-footer">
+              <span class="studio-status"></span
+              ><span data-i18n="codeFooter">Design + código + colaboração</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-values">
+          <article class="about-value reveal">
+            <span class="about-value-icon" aria-hidden="true">↗</span>
+            <h3 data-i18n="valueCustom">Sob medida</h3>
+            <p data-i18n="valueCustomText">
+              Cada projeto parte do que o seu negócio precisa.
+            </p>
+          </article>
+          <article class="about-value reveal">
+            <span class="about-value-icon" aria-hidden="true">{ }</span>
+            <h3 data-i18n="valueTogether">Construído em equipe</h3>
+            <p data-i18n="valueTogetherText">
+              Design e desenvolvimento na mesma conversa.
+            </p>
+          </article>
+          <article class="about-value reveal">
+            <span class="about-value-icon" aria-hidden="true">✦</span>
+            <h3 data-i18n="valueDirect">Contato direto</h3>
+            <p data-i18n="valueDirectText">
+              Você acompanha o trabalho e participa das escolhas.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Competências e tecnologias -->
+      <section
+        class="section skills-section"
+        id="skills"
+        aria-labelledby="skillsTitle"
+      >
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-index">
+                BYTE LAB / <span data-i18n="skillsIndex">NOSSA STACK</span>
+              </p>
+              <h2 id="skillsTitle">
+                <span class="title-bracket" aria-hidden="true">&lt;</span
+                ><span>Skills</span
+                ><span class="title-bracket" aria-hidden="true">/&gt;</span>
+              </h2>
+            </div>
+            <p data-i18n="skillsIntro">
+              Tecnologias que conectam a interface, os dados e a entrega.
+              Explore cada uma para conhecer sua aplicação.
+            </p>
+          </div>
+          <div class="skills-grid">
+            <article class="skills-card reveal">
+              <div class="skills-card-heading">
+                <span class="skills-icon" aria-hidden="true">&lt;/&gt;</span>
+                <h3 data-i18n="skillsFrontend">Frontend</h3>
+                <span class="skills-card-index" aria-hidden="true">01</span>
+              </div>
+              <div class="skills-items">
+                <div class="skill-item" style="--skill-delay: 0ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-react"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-react"
+                  >
+                    <span>React</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-react"
+                    role="region"
+                    aria-labelledby="skill-react"
+                    hidden
+                  >
+                    <p data-i18n="skill_react">
+                      Interfaces com componentes reutilizáveis para organizar
+                      experiências interativas.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 90ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-vue"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-vue"
+                  >
+                    <span>Vue.js</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-vue"
+                    role="region"
+                    aria-labelledby="skill-vue"
+                    hidden
+                  >
+                    <p data-i18n="skill_vue">
+                      Interfaces reativas que acompanham as ações do usuário.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 180ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-typescript"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-typescript"
+                  >
+                    <span>TypeScript</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-typescript"
+                    role="region"
+                    aria-labelledby="skill-typescript"
+                    hidden
+                  >
+                    <p data-i18n="skill_typescript">
+                      Tipagem para tornar o código mais claro e facilitar a
+                      evolução do projeto.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 270ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-next"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-next"
+                  >
+                    <span>Next.js</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-next"
+                    role="region"
+                    aria-labelledby="skill-next"
+                    hidden
+                  >
+                    <p data-i18n="skill_next">
+                      Aplicações React com rotas, páginas e recursos no
+                      servidor.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="skills-card reveal">
+              <div class="skills-card-heading">
+                <span class="skills-icon" aria-hidden="true">{ }</span>
+                <h3 data-i18n="skillsBackend">Backend</h3>
+                <span class="skills-card-index" aria-hidden="true">02</span>
+              </div>
+              <div class="skills-items">
+                <div class="skill-item" style="--skill-delay: 0ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-node"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-node"
+                  >
+                    <span>Node.js</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-node"
+                    role="region"
+                    aria-labelledby="skill-node"
+                    hidden
+                  >
+                    <p data-i18n="skill_node">
+                      Lógica no servidor e integrações para aplicações web.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 90ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-express"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-express"
+                  >
+                    <span>Express</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-express"
+                    role="region"
+                    aria-labelledby="skill-express"
+                    hidden
+                  >
+                    <p data-i18n="skill_express">
+                      APIs e rotas para conectar a interface às regras do
+                      negócio.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 180ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-mongo"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-mongo"
+                  >
+                    <span>MongoDB</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-mongo"
+                    role="region"
+                    aria-labelledby="skill-mongo"
+                    hidden
+                  >
+                    <p data-i18n="skill_mongo">
+                      Dados em documentos para estruturas flexíveis.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 270ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-postgres"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-postgres"
+                  >
+                    <span>PostgreSQL</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-postgres"
+                    role="region"
+                    aria-labelledby="skill-postgres"
+                    hidden
+                  >
+                    <p data-i18n="skill_postgres">
+                      Dados relacionais para consultas e regras consistentes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="skills-card reveal">
+              <div class="skills-card-heading">
+                <span class="skills-icon" aria-hidden="true">↗</span>
+                <h3 data-i18n="skillsTools">Ferramentas & cloud</h3>
+                <span class="skills-card-index" aria-hidden="true">03</span>
+              </div>
+              <div class="skills-items">
+                <div class="skill-item" style="--skill-delay: 0ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-git"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-git"
+                  >
+                    <span>Git</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-git"
+                    role="region"
+                    aria-labelledby="skill-git"
+                    hidden
+                  >
+                    <p data-i18n="skill_git">
+                      Histórico de alterações e colaboração durante o
+                      desenvolvimento.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 90ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-docker"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-docker"
+                  >
+                    <span>Docker</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-docker"
+                    role="region"
+                    aria-labelledby="skill-docker"
+                    hidden
+                  >
+                    <p data-i18n="skill_docker">
+                      Ambientes consistentes para desenvolver e executar
+                      aplicações.
+                    </p>
+                  </div>
+                </div>
+                <div class="skill-item" style="--skill-delay: 180ms">
+                  <button
+                    type="button"
+                    class="skill-trigger"
+                    id="skill-aws"
+                    aria-expanded="false"
+                    aria-controls="skill-panel-aws"
+                  >
+                    <span>AWS</span
+                    ><span class="skill-toggle" aria-hidden="true">+</span>
+                  </button>
+                  <div class="skill-meter" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div
+                    class="skill-panel"
+                    id="skill-panel-aws"
+                    role="region"
+                    aria-labelledby="skill-aws"
+                    hidden
+                  >
+                    <p data-i18n="skill_aws">
+                      Recursos de infraestrutura para colocar aplicações na
+                      nuvem.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="skills-footnote">
+            <span class="skills-foundation">HTML · CSS · JavaScript</span
+            ><span data-i18n="skillsFootnote"
+              >A stack é escolhida conforme as necessidades de cada
+              projeto.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section container"
+        id="servicos"
+        aria-labelledby="servicesTitle"
+      >
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-index">
+              01 / <span data-i18n="servicesIndex">O QUE FAZEMOS</span>
+            </p>
+            <h2 id="servicesTitle" data-i18n="servicesTitle">
+              Tecnologia com propósito.
+            </h2>
+          </div>
+          <p data-i18n="servicesIntro">
+            Soluções feitas para a necessidade real do seu negócio, com clareza
+            em cada etapa.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-number">01</span
+            ><span class="service-icon">↗</span>
+            <h3 data-i18n="service1Title">Sites e landing pages</h3>
+            <p data-i18n="service1Text">
+              Presença digital rápida, responsiva e focada em transformar
+              visitas em conversas.
+            </p>
+            <span class="service-tag">WEB / DESIGN</span>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">02</span
+            ><span class="service-icon">◫</span>
+            <h3 data-i18n="service2Title">Sistemas web</h3>
+            <p data-i18n="service2Text">
+              Painéis, cadastros, agendas e ferramentas que acompanham sua
+              rotina.
+            </p>
+            <span class="service-tag">WEB / PRODUTO</span>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">03</span
+            ><span class="service-icon">▣</span>
+            <h3 data-i18n="service3Title">Lojas virtuais</h3>
+            <p data-i18n="service3Text">
+              Catálogo, carrinho e pagamento em uma experiência simples para
+              vender online.
+            </p>
+            <span class="service-tag">COMMERCE</span>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">04</span
+            ><span class="service-icon">⌁</span>
+            <h3 data-i18n="service4Title">Automações</h3>
+            <p data-i18n="service4Text">
+              Integrações entre ferramentas para reduzir tarefas repetitivas e
+              ganhar tempo.
+            </p>
+            <span class="service-tag">INTEGRAÇÃO</span>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">05</span
+            ><span class="service-icon">▤</span>
+            <h3 data-i18n="service5Title">Aplicativos</h3>
+            <p data-i18n="service5Text">
+              Ideias validadas que ganham forma em experiências para Android e
+              iOS.
+            </p>
+            <span class="service-tag">MOBILE</span>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">06</span
+            ><span class="service-icon">✳</span>
+            <h3 data-i18n="service6Title">Ajustes e manutenção</h3>
+            <p data-i18n="service6Text">
+              Correções, melhorias e atualizações para projetos que já estão no
+              ar.
+            </p>
+            <span class="service-tag">SUPORTE</span>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section layouts-section"
+        id="layouts"
+        aria-labelledby="layoutsTitle"
+      >
+        <div class="container">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-index">
+                02 / <span data-i18n="layoutsIndex">INSPIRE-SE</span>
+              </p>
+              <h2 id="layoutsTitle" data-i18n="layoutsTitle">
+                Explore layouts.
+              </h2>
+            </div>
+            <p data-i18n="layoutsIntro">
+              Quatro direções visuais para começar a conversa. São conceitos
+              ilustrativos: seu projeto será pensado para a sua marca.
+            </p>
+          </div>
+          <div
+            class="filter-row reveal"
+            role="group"
+            aria-label="Filtrar layouts"
+            data-i18n-aria="filterLabel"
+          >
+            <button
+              type="button"
+              class="filter active"
+              data-filter="all"
+              aria-pressed="true"
+              data-i18n="filterAll"
+            >
+              Todos</button
+            ><button
+              type="button"
+              class="filter"
+              data-filter="site"
+              aria-pressed="false"
+              data-i18n="filterSites"
+            >
+              Sites</button
+            ><button
+              type="button"
+              class="filter"
+              data-filter="system"
+              aria-pressed="false"
+              data-i18n="filterSystems"
+            >
+              Sistemas</button
+            ><button
+              type="button"
+              class="filter"
+              data-filter="shop"
+              aria-pressed="false"
+              data-i18n="filterShops"
+            >
+              Lojas
+            </button>
+          </div>
+          <div class="layout-grid">
+            <article
+              class="layout-card reveal"
+              data-category="site"
+              data-layout="aurora"
+            >
+              <div class="layout-preview preview-aurora" aria-hidden="true">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span><i>studio/</i>
+                </div>
+                <div class="aurora-canvas">
+                  <div class="aurora-nav">AURA <span>menu &nbsp; ↗</span></div>
+                  <div class="aurora-circle"></div>
+                  <div class="aurora-copy">
+                    <small>CREATIVE STUDIO — 01</small
+                    ><strong>Ideas made<br /><em>visible.</em></strong
+                    ><b>Discover more ↗</b>
+                  </div>
+                </div>
+              </div>
+              <div class="layout-info">
+                <div>
+                  <span class="layout-category" data-i18n="categorySite"
+                    >SITE INSTITUCIONAL</span
+                  >
+                  <h3>Aurora</h3>
+                  <p data-i18n="auroraText">
+                    Editorial, expressivo e feito para marcas que querem se
+                    destacar.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="select-layout"
+                  data-i18n="selectLayout"
+                  aria-label="Escolher layout Aurora"
+                >
+                  Escolher layout <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+            <article
+              class="layout-card reveal"
+              data-category="system"
+              data-layout="flux"
+            >
+              <div class="layout-preview preview-flux" aria-hidden="true">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span><i>dashboard/</i>
+                </div>
+                <div class="flux-canvas">
+                  <div class="flux-sidebar">
+                    <b>◈</b><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="flux-main">
+                    <div class="flux-top">
+                      <span>Overview</span><span>◉</span>
+                    </div>
+                    <div class="flux-title">
+                      Your workspace,<br />at a glance.
+                    </div>
+                    <div class="flux-stats">
+                      <div>
+                        <small>Growth</small><strong>+24%</strong
+                        ><span>↗</span>
+                      </div>
+                      <div>
+                        <small>Projects</small><strong>12</strong><span>▤</span>
+                      </div>
+                    </div>
+                    <div class="flux-chart">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="layout-info">
+                <div>
+                  <span class="layout-category" data-i18n="categorySystem"
+                    >SISTEMA WEB</span
+                  >
+                  <h3>Flux</h3>
+                  <p data-i18n="fluxText">
+                    Organizado e objetivo para visualizar dados e acompanhar
+                    operações.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="select-layout"
+                  data-i18n="selectLayout"
+                  aria-label="Escolher layout Flux"
+                >
+                  Escolher layout <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+            <article
+              class="layout-card reveal"
+              data-category="shop"
+              data-layout="vitrine"
+            >
+              <div class="layout-preview preview-vitrine" aria-hidden="true">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span><i>store/</i>
+                </div>
+                <div class="vitrine-canvas">
+                  <div class="vitrine-nav">
+                    <b>forma.</b><span>shop &nbsp; about &nbsp; ◉</span>
+                  </div>
+                  <div class="vitrine-lead">
+                    Objects for<br />everyday living.
+                  </div>
+                  <div class="vitrine-products">
+                    <div><i class="vitrine-object object-a"></i></div>
+                    <div><i class="vitrine-object object-b"></i></div>
+                    <div><i class="vitrine-object object-c"></i></div>
+                  </div>
+                </div>
+              </div>
+              <div class="layout-info">
+                <div>
+                  <span class="layout-category" data-i18n="categoryShop"
+                    >LOJA VIRTUAL</span
+                  >
+                  <h3>Vitrine</h3>
+                  <p data-i18n="vitrineText">
+                    Uma vitrine elegante que dá protagonismo aos produtos.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="select-layout"
+                  data-i18n="selectLayout"
+                  aria-label="Escolher layout Vitrine"
+                >
+                  Escolher layout <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+            <article
+              class="layout-card reveal"
+              data-category="site"
+              data-layout="nexo"
+            >
+              <div class="layout-preview preview-nexo" aria-hidden="true">
+                <div class="mock-browser">
+                  <span></span><span></span><span></span><i>portfolio/</i>
+                </div>
+                <div class="nexo-canvas">
+                  <div class="nexo-nav">
+                    <b>NEXO<span>®</span></b
+                    ><span>WORK &nbsp; ABOUT &nbsp; ↗</span>
+                  </div>
+                  <div class="nexo-layout">
+                    <div>
+                      <small>INDEPENDENT PRACTICE</small
+                      ><strong>Built for<br /><em>what's next.</em></strong
+                      ><span>Explore work ↗</span>
+                    </div>
+                    <div class="nexo-shape"><i></i></div>
+                  </div>
+                  <div class="nexo-footer">
+                    SELECTED WORK &nbsp; / &nbsp; 2026
+                  </div>
+                </div>
+              </div>
+              <div class="layout-info">
+                <div>
+                  <span class="layout-category" data-i18n="categoryPortfolio"
+                    >PORTFÓLIO / SITE</span
+                  >
+                  <h3>Nexo</h3>
+                  <p data-i18n="nexoText">
+                    Minimalista e marcante para apresentar ideias e projetos.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  class="select-layout"
+                  data-i18n="selectLayout"
+                  aria-label="Escolher layout Nexo"
+                >
+                  Escolher layout <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div
+            class="selection-bar reveal"
+            id="selectionBar"
+            role="status"
+            aria-live="polite"
+          >
+            <div>
+              <span class="selection-kicker" data-i18n="selectionKicker"
+                >SEU PONTO DE PARTIDA</span
+              >
+              <p id="selectionText" data-i18n="selectionEmpty">
+                Escolha um layout para conversar sobre seu projeto.
+              </p>
+            </div>
+            <a class="button button-primary" href="#contato"
+              ><span data-i18n="selectionCta">Conversar sobre o layout</span
+              ><span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section container"
+        id="processo"
+        aria-labelledby="processTitle"
+      >
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-index">
+              03 / <span data-i18n="processIndex">NOSSO JEITO</span>
+            </p>
+            <h2 id="processTitle" data-i18n="processTitle">
+              Do primeiro papo ao projeto no ar.
+            </h2>
+          </div>
+          <p data-i18n="processIntro">
+            Um processo claro e colaborativo, para você acompanhar as decisões e
+            a evolução do trabalho.
+          </p>
+        </div>
+        <div class="process-track">
+          <div class="process-rail" aria-hidden="true">
+            <span class="process-rail-fill"><i></i></span>
+          </div>
+          <ol class="steps">
+            <li class="process-step">
+              <span>01</span>
+              <h3 data-i18n="step1Title">Conversa</h3>
+              <p data-i18n="step1Text">
+                Entendemos o objetivo, o público e as prioridades do projeto.
+              </p>
+            </li>
+            <li class="process-step">
+              <span>02</span>
+              <h3 data-i18n="step2Title">Proposta</h3>
+              <p data-i18n="step2Text">
+                Definimos escopo, valor e cronograma antes de começar.
+              </p>
+            </li>
+            <li class="process-step">
+              <span>03</span>
+              <h3 data-i18n="step3Title">Criação</h3>
+              <p data-i18n="step3Text">
+                Desenvolvemos em etapas e mostramos o andamento para ajustar
+                cedo.
+              </p>
+            </li>
+            <li class="process-step">
+              <span>04</span>
+              <h3 data-i18n="step4Title">Entrega</h3>
+              <p data-i18n="step4Text">
+                Publicamos, orientamos o uso e seguimos disponíveis para
+                dúvidas.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="statement-section" aria-labelledby="statementTitle">
+        <div class="container statement-inner">
+          <p class="statement-label">
+            <span aria-hidden="true">✦</span>
+            <span data-i18n="statementLabel">IDEIAS EM MOVIMENTO</span>
+          </p>
+          <h2
+            class="scroll-gradient-text"
+            id="statementTitle"
+            data-i18n="statementTitle"
+          >
+            Do primeiro traço ao próximo passo.
+          </h2>
+          <p class="statement-caption" data-i18n="statementCaption">
+            Criamos com você, do conceito ao lançamento.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="contact-section"
+        id="contato"
+        aria-labelledby="contactTitle"
+      >
+        <div class="contact-ambient" aria-hidden="true">
+          <div class="code-grid-bg"></div>
+          <div class="floating-particles" id="contactParticles"></div>
+        </div>
+        <div class="container contact-grid">
+          <div class="contact-copy reveal">
+            <p class="section-index">
+              04 / <span data-i18n="contactIndex">VAMOS CRIAR</span>
+            </p>
+            <h2 id="contactTitle" data-i18n="contactTitle">
+              Sua próxima ideia começa com uma conversa.
+            </h2>
+            <p data-i18n="contactIntro">
+              Conte o que você imagina. Se gostou de algum layout, nós
+              incluiremos sua escolha na mensagem.
+            </p>
+            <div
+              class="contact-orb-scene hero-image-wrapper"
+              aria-hidden="true"
+            >
+              <div class="hero-image-container">
+                <div class="profile-image-glow"></div>
+                <div class="profile-image-frame">
+                  <div class="profile-image" id="contactProfileImage">
+                    <div class="profile-placeholder">
+                      <i class="fas fa-code"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="floating-badge badge-1">
+                  <i class="fab fa-react"></i>
+                  <div class="badge-content">
+                    <span class="badge-title">React</span>
+                    <span class="badge-libs">Redux, Router, Hooks</span>
+                  </div>
+                </div>
+                <div class="floating-badge badge-2">
+                  <i class="fab fa-node-js"></i>
+                  <div class="badge-content">
+                    <span class="badge-title">Node.js</span>
+                    <span class="badge-libs">Express, Socket.io, MongoDB</span>
+                  </div>
+                </div>
+                <div class="floating-badge badge-3">
+                  <i class="fab fa-js"></i>
+                  <div class="badge-content">
+                    <span class="badge-title">JavaScript</span>
+                    <span class="badge-libs">ES6+, TypeScript, jQuery</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form class="contact-form reveal" id="contactForm">
+            <div class="form-heading">
+              <span class="form-dot"></span
+              ><span data-i18n="formHeading">/ NOVO PROJETO</span
+              ><span class="form-heading-icon" aria-hidden="true">↗</span>
+            </div>
+            <h3 data-i18n="formTitle">Vamos dar forma à sua ideia.</h3>
+            <p class="form-intro" data-i18n="formIntro">
+              Escolha um ponto de partida. A gente constrói o restante da
+              conversa junto.
+            </p>
+            <div class="form-field">
+              <p class="form-label" id="projectTypeLabel">
+                <span class="form-step" aria-hidden="true">01</span
+                ><span data-i18n="formType">O que vamos criar?</span>
+              </p>
+              <div
+                class="project-type-options"
+                role="group"
+                aria-labelledby="projectTypeLabel"
+              >
+                <button
+                  type="button"
+                  class="project-type"
+                  data-project-type="site"
+                  data-i18n="typeSite"
+                  aria-pressed="false"
+                >
+                  Site
+                </button>
+                <button
+                  type="button"
+                  class="project-type"
+                  data-project-type="system"
+                  data-i18n="typeSystem"
+                  aria-pressed="false"
+                >
+                  Sistema
+                </button>
+                <button
+                  type="button"
+                  class="project-type"
+                  data-project-type="shop"
+                  data-i18n="typeShop"
+                  aria-pressed="false"
+                >
+                  Loja virtual
+                </button>
+                <button
+                  type="button"
+                  class="project-type"
+                  data-project-type="automation"
+                  data-i18n="typeAutomation"
+                  aria-pressed="false"
+                >
+                  Automação
+                </button>
+              </div>
+              <input type="hidden" id="projectType" name="service" value="" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="layoutChoice"
+                ><span class="form-step" aria-hidden="true">02</span
+                ><span data-i18n="formLayout">Layout de referência</span></label
+              >
+              <select id="layoutChoice" name="layout">
+                <option value="" data-i18n="formLayoutNone">
+                  Ainda não escolhi
+                </option>
+                <option value="aurora">Aurora</option>
+                <option value="flux">Flux</option>
+                <option value="vitrine">Vitrine</option>
+                <option value="nexo">Nexo</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="projectMessage"
+                ><span class="form-step" aria-hidden="true">03</span
+                ><span data-i18n="formMessage"
+                  >O que você tem em mente?</span
+                ></label
+              >
+              <textarea
+                id="projectMessage"
+                name="message"
+                rows="4"
+                maxlength="1200"
+                aria-describedby="messageHint"
+                data-i18n-placeholder="formPlaceholder"
+                placeholder="Fale um pouco sobre o projeto..."
+              ></textarea>
+              <div class="message-meta">
+                <p id="messageHint" data-i18n="formHint">
+                  Objetivo, público, funcionalidades... vale começar com uma
+                  ideia.
+                </p>
+                <output
+                  id="messageCount"
+                  for="projectMessage"
+                  data-i18n-aria="characterCount"
+                  aria-label="Caracteres utilizados"
+                  >0 / 1200</output
+                >
+              </div>
+            </div>
+            <button class="button button-primary form-submit" type="submit">
+              <span id="submitText" data-i18n="formSubmitCopy"
+                >Copiar resumo do projeto</span
+              ><span class="form-submit-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="form-note" id="contactNote" data-i18n="contactMissing">
+              O botão prepara uma mensagem para você copiar e compartilhar.
+            </p>
+            <div class="contact-links" id="contactLinks" hidden>
+              <a
+                data-channel="whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                >WhatsApp ↗</a
+              ><a
+                data-channel="workana"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Workana ↗</a
+              ><a
+                data-channel="instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram ↗</a
+              ><a data-channel="email">E-mail ↗</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="#inicio"
+          ><img src="assets/logo.png" alt="ByteLab" width="900" height="219"
+        /></a>
+        <p>
+          © <span id="year">2026</span> ByteLab.
+          <span data-i18n="footerRights">Todos os direitos reservados.</span>
+        </p>
+        <button type="button" class="back-top" id="backToTop">
+          <span data-i18n="backTop">Voltar ao topo</span
+          ><svg
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 10 4-4 4 4M9 6v7" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

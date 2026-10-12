@@ -6,8 +6,11 @@ As interações foram adaptadas para a identidade da ByteLab com HTML, CSS e Jav
 - **Pure CSS parallax card on hover**, de Arthur D., a partir do trabalho de Ana Tudor: referência para as prévias de layouts. https://codepen.io/Arthur-D-the-encoder/pen/KwWZLRR e https://codepen.io/thebabydino/pen/YPpqaWM
 - **GTA6 inspired scrolling text gradients**, de Liam Egan: referência para o gradiente da faixa tipográfica. https://codepen.io/shubniggurath/pen/JobNJoP
 
+- **Landing page: GSAP Carousel / gallery**, de Deckard: referência para a abertura com tipografia em camadas, entrada escalonada dos cartões, flutuação e dispersão ao rolar. A versão ByteLab usa animações locais, sem GSAP, com prévias conceituais próprias. https://codepen.io/dermalhealth/pen/KwNNbYZ
+
 The MIT License (MIT)
 
+Copyright (c) 2026 Deckard (https://codepen.io/dermalhealth/pen/KwNNbYZ)
 Copyright (c) 2026 Mr Abu Hani (https://codepen.io/Kan3an/pen/qEZzbom)
 Copyright (c) 2026 Arthur D.
 Copyright (c) 2026 Liam Egan (https://codepen.io/shubniggurath/pen/JobNJoP)

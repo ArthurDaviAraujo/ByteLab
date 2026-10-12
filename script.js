@@ -68,25 +68,18 @@ const translations = {
     themeLight: "Ativar tema claro",
     themeDark: "Ativar tema escuro",
     heroEyebrow: "DESENVOLVIMENTO DIGITAL SOB MEDIDA",
-    heroTitle: "Ideias que viram",
-    heroAccent: "experiências digitais.",
-    heroRotator: [
-      "experiências digitais.",
-      "produtos memoráveis.",
-      "resultados reais.",
-    ],
+    heroTitle: "Sua próxima ideia,",
+    heroAccent: "em movimento.",
     heroLead:
-      "A ByteLab é uma equipe de desenvolvimento que cria sites, sistemas e automações sob medida. Do primeiro papo ao lançamento, você fala direto com quem escreve o código.",
+      "Sites, sistemas e automações sob medida. Design e código conectados ao próximo passo do seu negócio.",
     heroExplore: "Explore layouts",
     heroTalk: "Vamos conversar",
-    heroFootnote: "Design, código e colaboração no mesmo processo.",
-    heroArtLabel: "Ilustração conceitual de uma interface digital",
-    artKicker: "DO CONCEITO AO DIGITAL",
-    artHeadingA: "Seu próximo",
-    artHeadingB: "grande passo.",
-    artPill: "Projeto em movimento",
-    floatA: "Ideias em ação",
-    floatB: "Feito para evoluir",
+    heroArtLabel: "Prévias conceituais das possibilidades com a ByteLab",
+    heroGalleryCaption:
+      "Prévias conceituais. Possibilidades reais para sua ideia.",
+    heroScroll: "Conheça a ByteLab",
+    heroPreviewTitle: "Além do comum.",
+    heroPreviewLabel: "Layout Nexo",
     servicesIndex: "O QUE FAZEMOS",
     servicesTitle: "Tecnologia com propósito.",
     servicesIntro:
@@ -268,25 +261,18 @@ const translations = {
     themeLight: "Switch to light mode",
     themeDark: "Switch to dark mode",
     heroEyebrow: "TAILORED DIGITAL DEVELOPMENT",
-    heroTitle: "Ideas become",
-    heroAccent: "digital experiences.",
-    heroRotator: [
-      "digital experiences.",
-      "memorable products.",
-      "real results.",
-    ],
+    heroTitle: "Your next idea,",
+    heroAccent: "in motion.",
     heroLead:
-      "ByteLab is a development team creating custom websites, systems and automations. From the first conversation to launch, you speak directly with the people writing the code.",
+      "Tailored websites, systems and automations. Design and code connected to your business’s next step.",
     heroExplore: "Explore layouts",
     heroTalk: "Let's talk",
-    heroFootnote: "Design, code and collaboration in one process.",
-    heroArtLabel: "Conceptual illustration of a digital interface",
-    artKicker: "FROM CONCEPT TO DIGITAL",
-    artHeadingA: "Your next",
-    artHeadingB: "big step.",
-    artPill: "Project in motion",
-    floatA: "Ideas in action",
-    floatB: "Built to evolve",
+    heroArtLabel: "Conceptual previews of what you can build with ByteLab",
+    heroGalleryCaption:
+      "Conceptual previews. Real possibilities for your idea.",
+    heroScroll: "Discover ByteLab",
+    heroPreviewTitle: "Beyond ordinary.",
+    heroPreviewLabel: "Nexo layout",
     servicesIndex: "WHAT WE DO",
     servicesTitle: "Technology with purpose.",
     servicesIntro:
@@ -470,25 +456,18 @@ const translations = {
     themeLight: "Activar modo claro",
     themeDark: "Activar modo oscuro",
     heroEyebrow: "DESARROLLO DIGITAL A MEDIDA",
-    heroTitle: "Ideas que se vuelven",
-    heroAccent: "experiencias digitales.",
-    heroRotator: [
-      "experiencias digitales.",
-      "productos memorables.",
-      "resultados reales.",
-    ],
+    heroTitle: "Tu próxima idea,",
+    heroAccent: "en movimiento.",
     heroLead:
-      "ByteLab es un equipo de desarrollo que crea sitios web, sistemas y automatizaciones a medida. Desde la primera charla hasta el lanzamiento, hablas directamente con quienes escriben el código.",
+      "Sitios, sistemas y automatizaciones a medida. Diseño y código conectados al próximo paso de tu negocio.",
     heroExplore: "Explora diseños",
     heroTalk: "Hablemos",
-    heroFootnote: "Diseño, código y colaboración en un mismo proceso.",
-    heroArtLabel: "Ilustración conceptual de una interfaz digital",
-    artKicker: "DEL CONCEPTO A LO DIGITAL",
-    artHeadingA: "Tu próximo",
-    artHeadingB: "gran paso.",
-    artPill: "Proyecto en marcha",
-    floatA: "Ideas en acción",
-    floatB: "Hecho para evolucionar",
+    heroArtLabel: "Vistas conceptuales de las posibilidades con ByteLab",
+    heroGalleryCaption:
+      "Vistas conceptuales. Posibilidades reales para tu idea.",
+    heroScroll: "Conoce ByteLab",
+    heroPreviewTitle: "Fuera de lo común.",
+    heroPreviewLabel: "Diseño Nexo",
     servicesIndex: "QUÉ HACEMOS",
     servicesTitle: "Tecnología con propósito.",
     servicesIntro:
@@ -626,6 +605,7 @@ const languageOptions = Array.from(doc.querySelectorAll("[data-lang]"));
 const themeToggle = doc.getElementById("themeToggle");
 const backToTop = doc.getElementById("backToTop");
 const layoutChoice = doc.getElementById("layoutChoice");
+const layoutSelectShell = layoutChoice.closest(".layout-select-shell");
 const projectType = doc.getElementById("projectType");
 const projectIdea = doc.getElementById("projectMessage");
 const projectTypeButtons = Array.from(
@@ -686,6 +666,7 @@ function selectedName() {
 }
 function updateSelection() {
   const name = selectedName();
+  layoutSelectShell.classList.toggle("has-value", Boolean(layoutChoice.value));
   updateMessageCount();
   selectionText.textContent = name
     ? t("selectedLayout").replace("{name}", name)
@@ -734,7 +715,8 @@ function setLanguage(lang) {
     const textNode = Array.from(el.childNodes).find(function (node) {
       return node.nodeType === Node.TEXT_NODE && node.textContent.trim();
     });
-    if (textNode && el.children.length) textNode.textContent = value + " ";
+    if (el.classList.contains("intro-title-line")) el.textContent = value;
+    else if (textNode && el.children.length) textNode.textContent = value + " ";
     else el.textContent = value;
   });
   doc.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
@@ -753,9 +735,7 @@ function setLanguage(lang) {
   doc.querySelectorAll(".marquee-track span").forEach(function (el, index) {
     el.textContent = t("marquee")[index % 3];
   });
-  doc.querySelectorAll("[data-rotator]").forEach(function (el, index) {
-    el.textContent = t("heroRotator")[index];
-  });
+  doc.dispatchEvent(new CustomEvent("bytelab:languagechange"));
   translateMockups();
   setupStudioTyping();
   updateThemeLabel();
@@ -1341,26 +1321,6 @@ if (!reduceMotion.matches && "IntersectionObserver" in window) {
     observer.observe(el);
   });
   root.classList.add("motion-ready");
-}
-if (!reduceMotion.matches && window.matchMedia("(pointer: fine)").matches) {
-  const art = doc.querySelector(".hero-art");
-  const windowCard = doc.getElementById("heroWindow");
-  art.addEventListener("pointermove", function (event) {
-    const box = art.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width - 0.5;
-    const y = (event.clientY - box.top) / box.height - 0.5;
-    windowCard.style.transform =
-      "rotate(" +
-      (-4 + x * 3) +
-      "deg) translate(" +
-      x * 10 +
-      "px," +
-      y * 10 +
-      "px)";
-  });
-  art.addEventListener("pointerleave", function () {
-    windowCard.style.transform = "";
-  });
 }
 /* O menu acompanha a seção atual mesmo após trocar idioma ou largura. */
 const navigationSections = [

@@ -21,6 +21,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="intro.css" />
     <script>
       document.documentElement.classList.add("js");
       try {
@@ -31,8 +32,63 @@
       }
     </script>
     <script src="script.js" defer></script>
+    <script src="intro.js" defer></script>
   </head>
   <body id="pageTop">
+    <!-- As máscaras cobrem Byte e ab; o símbolo e o L mantêm as cores originais. -->
+    <svg
+      class="brand-filters"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <filter
+          id="bytelab-logo-light"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          primitiveUnits="objectBoundingBox"
+          color-interpolation-filters="sRGB"
+        >
+          <feFlood x="0.30" y="0" width="0.39" height="1" result="byteMask" />
+          <feFlood
+            x="0.783333"
+            y="0"
+            width="0.216667"
+            height="1"
+            result="abMask"
+          />
+          <feMerge result="letterMask">
+            <feMergeNode in="byteMask" />
+            <feMergeNode in="abMask" />
+          </feMerge>
+          <feComposite
+            in="SourceGraphic"
+            in2="letterMask"
+            operator="out"
+            result="brandColors"
+          />
+          <feColorMatrix
+            in="SourceGraphic"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+            result="blackLogo"
+          />
+          <feComposite
+            in="blackLogo"
+            in2="letterMask"
+            operator="in"
+            result="blackLetters"
+          />
+          <feMerge>
+            <feMergeNode in="brandColors" />
+            <feMergeNode in="blackLetters" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
     <a class="skip-link" href="#inicio" data-i18n="skip"
       >Pular para o conteúdo</a
     >
@@ -169,8 +225,9 @@
     </header>
 
     <main id="inicio">
-      <section class="hero container" aria-labelledby="heroTitle">
-        <div class="hero-copy reveal">
+      <!-- Abertura: galeria conceitual inspirada na referência de Deckard. -->
+      <section class="intro-hero" aria-labelledby="heroTitle">
+        <div class="intro-heading">
           <p class="eyebrow">
             <span class="signal"></span
             ><span data-i18n="heroEyebrow"
@@ -178,92 +235,278 @@
             >
           </p>
           <h1 id="heroTitle">
-            <span class="hero-title-base" data-i18n="heroTitle"
-              >Ideias que viram</span
+            <span
+              class="intro-title-line intro-title-small"
+              data-i18n="heroTitle"
+              >Sua próxima ideia,</span
             >
-            <span class="hero-rotator" aria-hidden="true">
-              <span class="rotator-phrase gradient-text" data-rotator="0"
-                >experiências digitais.</span
-              >
-              <span class="rotator-phrase gradient-text" data-rotator="1"
-                >produtos memoráveis.</span
-              >
-              <span class="rotator-phrase gradient-text" data-rotator="2"
-                >resultados reais.</span
-              >
-            </span>
-            <span class="sr-only" data-i18n="heroAccent"
-              >experiências digitais.</span
+            <span
+              class="intro-title-line intro-title-large"
+              data-i18n="heroAccent"
+              >em movimento.</span
             >
           </h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            A ByteLab é uma equipe de desenvolvimento que cria sites, sistemas e
-            automações sob medida. Do primeiro papo ao lançamento, você fala
-            direto com quem escreve o código.
+        </div>
+        <div
+          class="intro-gallery"
+          role="group"
+          data-i18n-aria="heroArtLabel"
+          aria-label="Prévias conceituais das possibilidades com a ByteLab"
+        >
+          <div class="intro-card-slot" style="--rest-angle: -9deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-web"
+                  href="#layouts"
+                  data-i18n-aria="service1Title"
+                  aria-label="Sites e landing pages"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <div class="intro-mini-nav">
+                      <b>AURORA</b><span>↗</span>
+                    </div>
+                    <div class="intro-orb"></div>
+                    <strong class="intro-editorial"
+                      >Digital.<br />Original.</strong
+                    >
+                    <div class="intro-mini-lines"><i></i><i></i></div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="service1Title">Sites e landing pages</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: -5deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-mobile"
+                  href="#servicos"
+                  data-i18n-aria="service5Title"
+                  aria-label="Aplicativos"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <span class="intro-card-kicker">APP / UI</span>
+                    <div class="intro-phone">
+                      <span class="intro-phone-notch"></span
+                      ><span class="intro-phone-orb">✦</span>
+                      <div class="intro-mini-lines"><i></i><i></i></div>
+                      <div class="intro-phone-tiles"><i></i><i></i></div>
+                      <span class="intro-phone-button">↗</span>
+                    </div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="service5Title">Aplicativos</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: -2deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-dashboard"
+                  href="#layouts"
+                  data-i18n-aria="service2Title"
+                  aria-label="Sistemas web"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <div class="intro-mini-nav"><b>FLUX</b><span>◈</span></div>
+                    <div class="intro-dashboard-chips">
+                      <i></i><i></i><i></i>
+                    </div>
+                    <div class="intro-chart">
+                      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="intro-dashboard-rows">
+                      <i></i><i></i><i></i>
+                    </div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="service2Title">Sistemas web</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: 3deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-code"
+                  href="#sobre"
+                  data-i18n-aria="navAbout"
+                  aria-label="Sobre"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <div class="intro-mini-nav">
+                      <b>studio.js</b><span>●</span>
+                    </div>
+                    <div class="intro-code-art">
+                      <span>const <em>idea</em> = {</span
+                      ><span>&nbsp;design: <b>true</b>,</span
+                      ><span>&nbsp;code: <b>true</b>,</span
+                      ><span>&nbsp;made: <i>'for you'</i></span
+                      ><span>};</span><br /><span><em>create</em>(idea);</span>
+                    </div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="navAbout">Sobre</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: 0deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-nexo"
+                  href="#layouts"
+                  data-i18n-aria="heroPreviewLabel"
+                  aria-label="Layout Nexo"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <div class="intro-mini-nav">
+                      <b>NEXO</b><span>01 / WEB</span>
+                    </div>
+                    <strong
+                      class="intro-nexo-title"
+                      data-i18n="heroPreviewTitle"
+                      >Além do comum.</strong
+                    >
+                    <div class="intro-nexo-stack">
+                      <div class="intro-nexo-panel intro-nexo-panel-back"></div>
+                      <div
+                        class="intro-nexo-panel intro-nexo-panel-middle"
+                      ></div>
+                      <div class="intro-nexo-panel intro-nexo-panel-front">
+                        <div class="intro-nexo-toolbar">
+                          <i></i><i></i><i></i>
+                        </div>
+                        <span class="intro-nexo-glyph">N</span>
+                        <div class="intro-nexo-lines"><i></i><i></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="heroPreviewLabel">Layout Nexo</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: 4deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-system"
+                  href="#skills"
+                  data-i18n-aria="skillsTools"
+                  aria-label="Ferramentas & cloud"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <span class="intro-card-kicker">BUILD / CONNECT</span>
+                    <div class="intro-nodes">
+                      <span>&lt;/&gt;</span><i></i><span>{ }</span><i></i
+                      ><span>↗</span>
+                    </div>
+                    <div class="intro-mini-lines"><i></i><i></i><i></i></div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="skillsTools">Ferramentas & cloud</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: 7deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-shop"
+                  href="#layouts"
+                  data-i18n-aria="service3Title"
+                  aria-label="Lojas virtuais"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <div class="intro-mini-nav">
+                      <b>VITRINE</b><span>＋</span>
+                    </div>
+                    <div class="intro-product">
+                      <div class="intro-product-handle"></div>
+                      <div class="intro-product-bag">B.</div>
+                    </div>
+                    <div class="intro-shop-bottom">
+                      <span>THE / EDIT</span><b>↗</b>
+                    </div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="service3Title">Lojas virtuais</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="intro-card-slot" style="--rest-angle: -4deg">
+            <div class="intro-card-entry">
+              <div class="intro-card-float">
+                <a
+                  class="intro-card intro-card-api"
+                  href="#servicos"
+                  data-i18n-aria="service4Title"
+                  aria-label="Automações"
+                >
+                  <div class="intro-card-design" aria-hidden="true">
+                    <span class="intro-card-kicker">API / FLOW</span>
+                    <div class="intro-api-symbol">✳</div>
+                    <div class="intro-api-flow">
+                      <i></i><span>→</span><i></i>
+                    </div>
+                  </div>
+                  <span class="intro-card-label" aria-hidden="true"
+                    ><span data-i18n="service4Title">Automações</span
+                    ><span>↗</span></span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="intro-bottom container">
+          <p class="intro-caption" data-i18n="heroGalleryCaption">
+            Prévias conceituais. Possibilidades reais para sua ideia.
           </p>
-          <div class="hero-actions">
+          <p class="intro-lead" data-i18n="heroLead">
+            Sites, sistemas e automações sob medida. Design e código conectados
+            ao próximo passo do seu negócio.
+          </p>
+          <div class="intro-actions">
             <a class="button button-primary" href="#layouts"
               ><span data-i18n="heroExplore">Explore layouts</span
               ><span aria-hidden="true">↗</span></a
-            ><a class="button button-ghost" href="#contato" data-i18n="heroTalk"
-              >Vamos conversar</a
+            >
+            <a class="intro-talk" href="#contato"
+              ><span data-i18n="heroTalk">Vamos conversar</span
+              ><span aria-hidden="true">↗</span></a
             >
           </div>
-          <div class="hero-footnote">
-            <span class="line"></span
-            ><span data-i18n="heroFootnote"
-              >Design, código e colaboração no mesmo processo.</span
-            >
-          </div>
-        </div>
-        <div
-          class="hero-art reveal"
-          aria-label="Ilustração conceitual de uma interface digital"
-          data-i18n-aria="heroArtLabel"
-        >
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-window" id="heroWindow">
-            <div class="window-bar">
-              <span class="window-dots"><i></i><i></i><i></i></span
-              ><span>bytelab / workspace</span
-              ><span class="window-symbol">↗</span>
-            </div>
-            <div class="art-body">
-              <div class="art-topline">
-                <img
-                  class="art-mini-mark"
-                  src="assets/mark.png"
-                  alt=""
-                  width="32"
-                  height="32"
-                />
-                <span>01 / 04</span>
-              </div>
-              <p class="art-kicker" data-i18n="artKicker">
-                DO CONCEITO AO DIGITAL
-              </p>
-              <div class="art-heading">
-                <span data-i18n="artHeadingA">Seu próximo</span><br /><em
-                  data-i18n="artHeadingB"
-                  >grande passo.</em
-                >
-              </div>
-              <div class="art-bottom">
-                <span class="art-pill" data-i18n="artPill"
-                  >Projeto em movimento</span
-                ><span class="art-arrow">↗</span>
-              </div>
-            </div>
-          </div>
-          <div class="float-card float-card-a">
-            <span class="float-icon">✦</span
-            ><span data-i18n="floatA">Ideias em ação</span>
-          </div>
-          <div class="float-card float-card-b">
-            <span class="float-pulse"></span
-            ><span data-i18n="floatB">Feito para evoluir</span>
-          </div>
+          <a class="intro-scroll" href="#sobre"
+            ><span class="intro-scroll-line" aria-hidden="true"></span
+            ><span data-i18n="heroScroll">Conheça a ByteLab</span
+            ><span aria-hidden="true">↓</span></a
+          >
         </div>
       </section>
 
@@ -1293,19 +1536,29 @@
               <input type="hidden" id="projectType" name="service" value="" />
             </div>
             <div class="form-field">
-              <label class="form-label" for="layoutChoice"
-                ><span class="form-step" aria-hidden="true">02</span
-                ><span data-i18n="formLayout">Layout de referência</span></label
-              >
-              <select id="layoutChoice" name="layout">
-                <option value="" data-i18n="formLayoutNone">
-                  Ainda não escolhi
-                </option>
-                <option value="aurora">Aurora</option>
-                <option value="flux">Flux</option>
-                <option value="vitrine">Vitrine</option>
-                <option value="nexo">Nexo</option>
-              </select>
+              <p class="form-label" id="layoutChoiceLabel">
+                <span class="form-step" aria-hidden="true">02</span
+                ><span data-i18n="formLayout">Layout de referência</span>
+              </p>
+              <div class="layout-select-shell">
+                <span class="layout-select-icon" aria-hidden="true"
+                  ><i></i><i></i><i></i><i></i
+                ></span>
+                <select
+                  id="layoutChoice"
+                  name="layout"
+                  aria-labelledby="layoutChoiceLabel"
+                >
+                  <option value="" data-i18n="formLayoutNone">
+                    Ainda não escolhi
+                  </option>
+                  <option value="aurora">Aurora</option>
+                  <option value="flux">Flux</option>
+                  <option value="vitrine">Vitrine</option>
+                  <option value="nexo">Nexo</option>
+                </select>
+                <span class="layout-select-arrow" aria-hidden="true">⌄</span>
+              </div>
             </div>
             <div class="form-field">
               <label class="form-label" for="projectMessage"
